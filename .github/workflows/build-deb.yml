@@ -10,8 +10,11 @@ jobs:
       contents: write
     steps:
       - name: Download repo files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://github.com | tar xz --strip=1
+          gh api repos/${{ github.repository }}/tarball/main > repo.tar.gz
+          tar xzf repo.tar.gz --strip=1
       - name: Build DEB package
         run: |
           mkdir -p pkg/DEBIAN pkg/usr/share/macsnow pkg/usr/share/applications pkg/usr/bin
