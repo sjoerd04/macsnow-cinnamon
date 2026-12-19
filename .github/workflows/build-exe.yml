@@ -11,8 +11,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install PyQt6 pyinstaller
-      - run: pyinstaller --onefile --noconsole --name MacSnowWin11 macsnow_win11.py
+      - run: python -m pip install --upgrade pip PyQt6 pyinstaller
+      - shell: bash
+        run: |
+          FILE=$(find . -name "macsnow_win11.py" | head -n 1)
+          echo "Gevonden bestand: $FILE"
+          python -m PyInstaller --onefile --noconsole --name MacSnowWin11 "$FILE"
       - uses: actions/upload-artifact@v4
         with:
           name: MacSnowWin11-Windows
