@@ -1,0 +1,41 @@
+name: Build Linux DEB
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build DEB package
+        run: |
+          mkdir -p pkg/DEBIAN pkg/usr/share/macsnow pkg/usr/share/applications pkg/usr/bin
+          cp macsnow.py pkg/usr/share/macsnow/
+          printf '#!/bin/sh\nexec python3 /usr/share/macsnow/macsnow.py "$@"\n' > pkg/usr/bin/macsnow
+          chmod 755 pkg/usr/bin/macsnow
+          cat << 'EOF' > pkg/DEBIAN/control
+          Package: macsnow-cinnamon
+          Version: 1.0.0
+          Architecture: all
+          Maintainer: sjoerd04
+          Depends: python3, python3-pyqt6, wmctrl
+          Description: Smooth macOS-style falling snow with settings panel and snowplow
+          EOF
+          cat << 'EOF' > pkg/usr/share/applications/macsnow.desktop
+          [Desktop Entry]
+          Type=Application
+          Name=MacSnow
+          Comment=Falling snow with settings panel
+          Exec=/usr/bin/macsnow
+          Icon=weather-snow
+          Terminal=false
+          Categories=Utility;
+          EOF
+          dpkg-deb --build pkg macsnow-cinnamon_1.0.0_all.deb
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          files: macsnow-cinnamon_1.0.0_all.deb
