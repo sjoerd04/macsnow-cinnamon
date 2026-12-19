@@ -9,12 +9,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout SHA-256 repo
+      - name: Download repo files
         run: |
-          git init --object-format=sha256
-          git remote add origin https://github.com{{ github.repository }}.git
-          git fetch --depth=1 origin main
-          git checkout FETCH_HEAD
+          curl -sSL -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" https://github.com | tar xz --strip=1
       - name: Build DEB package
         run: |
           mkdir -p pkg/DEBIAN pkg/usr/share/macsnow pkg/usr/share/applications pkg/usr/bin
