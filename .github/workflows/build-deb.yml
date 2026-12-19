@@ -1,3 +1,4 @@
+
 name: Build Linux DEB
 on:
   push:
@@ -10,6 +11,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - name: Build DEB package
         run: |
           mkdir -p pkg/DEBIAN pkg/usr/share/macsnow pkg/usr/share/applications pkg/usr/bin
