@@ -23,11 +23,11 @@ jobs:
           chmod 755 pkg/usr/bin/macsnow
           cat << 'EOF' > pkg/DEBIAN/control
           Package: macsnow-cinnamon
-          Version: 1.0.0
+          Version: 1.1.0
           Architecture: all
           Maintainer: sjoerd04
-          Depends: python3, python3-pyqt6, wmctrl
-          Description: Smooth macOS-style falling snow with settings panel and snowplow
+          Depends: python3, python3-pyqt6, wmctrl, x11-utils
+          Description: Smooth macOS-style falling snow with settings panel, custom truck name and snowplow
           EOF
           cat << 'EOF' > pkg/usr/share/applications/macsnow.desktop
           [Desktop Entry]
@@ -39,8 +39,8 @@ jobs:
           Terminal=false
           Categories=Utility;
           EOF
-          dpkg-deb --build pkg macsnow-cinnamon_1.0.0_all.deb
+          dpkg-deb --build pkg macsnow-cinnamon_1.1.0_all.deb
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          files: macsnow-cinnamon_1.0.0_all.deb
+          tag_name: v1.1.0
+          files: macsnow-cinnamon_1.1.0_all.deb
